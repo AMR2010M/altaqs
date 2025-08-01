@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/AMR2010M/butterfly-css@main/attributes.css">
+           <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body flex-column h-500>
+   
+  <div h-400 w-70p rounded center blue-300 p-30>
+     <div rows>
+    <h1 tlarge id="temp" tblue-900>30ْ c</h1>
+     <img src="weather-icon.png" width="20%">
+
+
+</div>
+<div flex-row>
+    <h1 tmedium twhite id="wind">30 kp/h   </h1>  <img src="water-wave-icon.png" width="7%">
+
+
+</div>
+<h1 tbp tsmall center id="uv"> </h1>
+<h1 tbp tsmall center id="place"> location,alex,egypt</h1>
+<h1  tsmall center id="last"> </h1>
+  </div>
+</body>
+<script>
+  temp=document.getElementById('temp');
+    wind=document.getElementById('wind');
+        uv=document.getElementById('uv');
+       place=document.getElementById('place');
+             last=document.getElementById('last');
+    let request=new XMLHttpRequest();
+    var c= prompt('country');
+    request.open('GET',"http://api.weatherapi.com/v1/current.json?key=db097a9888734a108bf142017250108&q="+c+"&aqi=no");
+  
+request.responseType="json";
+    request.send();
+    request.onload=function(){
+      
+       
+temp.innerText=request.response.current.temp_c+'ْc';
+    last.innerText='last update time:'+request.response.current.last_updated; 
+place.innerText=request.response.location.country+','+request.response.location.region;
+wind.innerText=request.response.current.wind_kph+'kph';
+uv.innerText='uv:'+request.response.current.uv;
+    }
+     
+</script>
+</html>
